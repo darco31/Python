@@ -49,8 +49,15 @@ def get_bet():
 def main():
     balance = deposit()
     lines = get_number_of_lines()
-    bet = get_bet()
-    total_bet = bet * lines
+    while True:
+        bet = get_bet()
+        total_bet = bet * lines
+
+        if total_bet > balance:
+            print(f"You do not have a large enough balance to continue. Your current balance is ${balance}")
+        else:
+            break
+   
     print(f"You are betting ${bet} on {lines} line(s), so your total bet is ${total_bet}")
 
 main()
